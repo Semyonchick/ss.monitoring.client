@@ -12,7 +12,10 @@ final class HealthHandler
     if ($path !== '/monitoring/health') return;
 
     while (ob_get_level() > 0) {
-      if (!@ob_end_clean()) break;
+      if (!@ob_end_clean()) {
+        @ob_clean();
+        break;
+      }
     }
 
     try {
